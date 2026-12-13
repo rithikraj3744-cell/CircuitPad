@@ -1,15 +1,70 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0b1011"><meta name="description" content="CircuitPad turns your Android phone into a customizable controller for Windows."><title>CircuitPad · Your phone. Your cockpit.</title><link rel="icon" href="mark.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"></head>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#061217">
+<title>CircuitPad — Your phone is the controller</title>
+<meta name="description" content="Turn your Android phone into a customizable Windows controller, with tilt steering, custom layouts and telemetry for supported racing games.">
+<link rel="icon" href="media/app-icon.webp" type="image/webp">
+<link rel="stylesheet" href="style.css">
+</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header><nav class="wrap" aria-label="Main"><a href="./" class="brand"><img src="mark.svg" alt="" width="36" height="36">CircuitPad</a><a class="nav-link" href="#setup">Setup</a><a class="btn compact" href="#download">Downloads <span aria-hidden="true">↓</span></a></nav></header>
-<main id="main" class="wrap">
-<section class="hero" aria-labelledby="headline">
-<div class="pitch"><p class="tag"><span class="dot"></span> ANDROID / WINDOWS</p><h1 id="headline">Your phone.<br><em>Your cockpit.</em></h1><p class="lead">Turn the phone you already have into a customizable PC controller. Shape your controls, connect over USB or Wi-Fi, and see live race data in supported games.</p><div class="actions"><a class="btn" href="#download">Get CircuitPad <span aria-hidden="true">↓</span></a><a class="quiet" href="#setup">How it works <span aria-hidden="true">↗</span></a></div></div>
-<figure class="figure"><div class="canvas" aria-hidden="true"><div class="grid"></div><div class="eyebrow">CP / INPUT SYSTEM <span>01</span></div><div class="cockpit"><div class="lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="readout"><div><small>SPEED / KMH</small><strong>184</strong></div><div><small>GEAR</small><strong class="gear">5</strong></div><div><small>ENGINE / RPM</small><strong>8840</strong></div></div><div class="controls"><div class="dial">◈</div><div class="ghost"></div><div class="shift"><b>−</b><b>+</b></div></div></div><div class="legend"><span>◉ CONTROLLER VIEW</span><span>192:08</span></div></div><figcaption>Illustrated cockpit · sample telemetry</figcaption></figure>
-</section>
-<section class="block" id="features"><h2>Built around how you drive.</h2><div class="cards"><article><p class="tag">01 / CONTROL</p><h3>Make it yours</h3><p>Move, resize and remap touch controls. Save your layouts and switch between them.</p></article><article><p class="tag">02 / TELEMETRY</p><h3>Read the race</h3><p>Show speed, gear and RPM on your phone when a supported game sends live telemetry.</p></article><article><p class="tag">03 / PHONE STUDIO</p><h3>Edit from Windows</h3><p>Use Phone Studio over USB to edit the phone layout, customize appearance and choose telemetry widgets.</p></article></div></section>
-<section class="block" id="download"><p class="tag">DOWNLOADS / 01</p><h2>Get CircuitPad.</h2><p class="lead">Install the Android app and the Windows receiver on the PC you plan to play on.</p><div class="cards downloads"><article><h3>Android</h3><p>Android 8 or newer. Updating the same CircuitPad app? Install over the existing app to keep your layouts.</p><a class="btn" href="downloads/CircuitPad-Android.apk" download>Download APK ↓</a></article><article><h3>Windows</h3><p>Windows x64. This MSI is unsigned and Windows may show a security warning. Keep your security protections enabled.</p><a class="btn" href="downloads/CircuitPad-Windows.msi" download>Download Windows MSI ↓</a></article></div><div class="resources"><a href="downloads/CircuitPad-User-Guide.pdf">User guide (PDF) ↗</a><a href="downloads/SHA256SUMS.txt">SHA-256 checksums ↗</a></div></section>
-<section class="block" id="setup"><p class="tag">QUICK START / 02</p><h2>Connect and play.</h2><div class="cards"><article><h3>01. Set up Windows</h3><p>USB requires <a href="https://developer.android.com/tools/releases/platform-tools">Google Android Platform-Tools</a>. Virtual Xbox controller output also requires a compatible, separately installed <a href="https://docs.nefarius.at/projects/ViGEm/End-of-Life/">ViGEmBus driver</a>. ViGEmBus is retired and not bundled.</p></article><article><h3>02. Link your phone</h3><p>Connect an unlocked phone with a data cable, allow USB debugging for your own PC and select USB Connect in the receiver. USB needs no pairing code. For Wi-Fi, pair with a code.</p></article><article><h3>03. Check inputs</h3><p>Confirm Xbox output is ready, then check steering and pedals with your game's calibration screen. For supported games, enable and configure telemetry separately.</p></article></div></section>
-</main><footer class="wrap"><span>CircuitPad</span><span>Independent controller project.</span><a href="#main">Back to top ↑</a></footer></body></html>
+<header class="site-head">
+  <nav class="wrap nav" aria-label="Main">
+    <a class="brand" href="./"><img src="media/app-icon.webp" width="44" height="44" alt=""><span>CIRCUIT<b>PAD</b><small>ANDROID / WINDOWS</small></span></a>
+    <div class="nav-links"><a href="#cockpit">Cockpit</a><a href="#setup">Setup</a></div>
+    <a class="key primary compact" href="#download">Downloads <span aria-hidden="true">↓</span></a>
+  </nav>
+</header>
+<main id="main">
+  <section class="hero wrap" aria-labelledby="headline">
+    <div class="pitch">
+      <p class="eyebrow"><i></i> PC CONTROLLER COMPANION</p>
+      <h1 id="headline">Your phone<br><em>is the controller.</em></h1>
+      <p class="lead">Tilt to steer, shift with paddles and build your own control layout. Connect your Android phone to your Windows gaming PC over USB or Wi-Fi.</p>
+      <div class="actions"><a href="#download" class="key primary">Get CircuitPad <span aria-hidden="true">↓</span></a><a href="#cockpit" class="key ghost">See the cockpit <span aria-hidden="true">↗</span></a></div>
+      <ul class="quick" aria-label="Highlights"><li>No-code USB</li><li>Custom layouts</li><li>Game telemetry</li></ul>
+    </div>
+    <figure class="monitor">
+      <div class="monitor-bar"><span><i></i> RACE CONTROL</span><span>WINDOWS APP PREVIEW</span></div>
+      <img src="media/race-control.webp" alt="CircuitPad Windows receiver showing the Race Control interface with speed, gear, RPM, steering angle and pedal input" width="1120" height="844" fetchpriority="high">
+      <figcaption>Actual CircuitPad interface with sample telemetry.</figcaption>
+    </figure>
+  </section>
+  <section class="wrap cockpit section" id="cockpit" aria-labelledby="cockpit-title">
+    <div class="section-head"><p class="eyebrow"><span>01 /</span> COCKPIT</p><h2 id="cockpit-title">Put every control where you want it.</h2></div>
+    <div class="cockpit-grid">
+      <figure class="monitor studio">
+        <div class="monitor-bar"><span><i></i> PHONE STUDIO</span><span>LAYOUT EDITOR</span></div>
+        <img src="media/phone-studio.webp" alt="CircuitPad Phone Studio with a Shift paddle selected and position, size, mapping and color controls below" width="913" height="606" loading="lazy">
+        <figcaption>Phone Studio shown with a sample layout. A USB link is required to apply changes.</figcaption>
+      </figure>
+      <div class="features">
+        <article><b aria-hidden="true">01</b><div><h3>Steer your way</h3><p>Pick tilt or touch steering, and use separate pedals or a single throttle-and-brake lever.</p></div></article>
+        <article><b aria-hidden="true">02</b><div><h3>Make it yours</h3><p>Move and resize controls, change mappings and save your own layouts. Edit on the phone or open Phone Studio on Windows.</p></div></article>
+        <article><b aria-hidden="true">03</b><div><h3>Read the race</h3><p>See speed, gear and RPM on your phone when your game sends supported telemetry.</p></div></article>
+      </div>
+    </div>
+  </section>
+  <section class="wrap section" id="download" aria-labelledby="downloads-title">
+    <div class="section-head"><p class="eyebrow"><span>02 /</span> DOWNLOADS</p><h2 id="downloads-title">Get CircuitPad.</h2><p>Install the app on your phone and the receiver on the PC you play on.</p></div>
+    <div class="download-grid">
+      <article class="download-card"><span class="eyebrow">01 / PHONE</span><h3>Android</h3><p>Android 8 or newer · v0.5.16. Updating? Install over the existing CircuitPad app to keep your layouts.</p><a class="key primary" href="downloads/CircuitPad-Android.apk" download>Download APK <span aria-hidden="true">↓</span></a></article>
+      <article class="download-card"><span class="eyebrow">02 / GAMING PC</span><h3>Windows</h3><p>Windows x64 · v0.5.4. This MSI is unsigned, so Windows may warn you. Keep your security protections enabled.</p><a class="key primary" href="downloads/CircuitPad-Windows.msi" download>Download Windows MSI <span aria-hidden="true">↓</span></a></article>
+    </div>
+    <div class="resources"><a href="downloads/CircuitPad-User-Guide.pdf">User guide · PDF ↗</a><a href="downloads/CircuitPad-User-Guide.txt">Plain text guide ↗</a><a href="downloads/SHA256SUMS.txt">SHA-256 checksums ↗</a></div>
+  </section>
+  <section class="wrap section" id="setup" aria-labelledby="setup-title">
+    <div class="section-head"><p class="eyebrow"><span>03 /</span> SETUP</p><h2 id="setup-title">From install to first input.</h2></div>
+    <ol class="steps">
+      <li><h3>Open both apps</h3><p>Start the receiver on the gaming PC and open CircuitPad on your phone.</p></li>
+      <li><h3>Connect</h3><p>For USB, install <a href="https://developer.android.com/tools/releases/platform-tools">Android Platform-Tools</a>, use a data cable and allow USB debugging for your PC. On Wi-Fi, use the pairing code.</p></li>
+      <li><h3>Check controller output</h3><p>Xbox virtual output needs a compatible, separate <a href="https://docs.nefarius.at/projects/ViGEm/End-of-Life/">ViGEmBus driver</a>. It is retired and not bundled. Enable the game feed separately for live telemetry.</p></li>
+    </ol>
+  </section>
+</main>
+<footer><div class="wrap foot"><a class="brand bottom" href="./"><img src="media/app-icon.webp" width="32" height="32" alt=""><span>CIRCUIT<b>PAD</b></span></a><p>An independent controller companion. Not affiliated with any racing series or game publisher.</p><a href="#main">Back to top ↑</a></div></footer>
+</body>
+</html>
