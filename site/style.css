@@ -4,3 +4,4 @@
 @media(max-width:610px){.nav{min-height:69px;gap:10px}.nav-links{display:none}.brand{font-size:18px}.brand img{width:36px;height:36px}.brand small{font-size:8px}.key.compact{padding-inline:11px;min-height:37px;font-size:12px}.hero{padding-block:42px 40px}.actions .key{padding-inline:13px}.quick{margin-top:18px}.features,.download-grid,.steps{grid-template-columns:1fr}.features article{grid-template-columns:35px 1fr}.monitor-bar{font-size:9px}.monitor figcaption{font-size:11px}.foot{align-items:flex-start}}
 @media(max-width:345px){.nav .brand small{display:none}.actions{align-items:start;flex-direction:column}h1{font-size:39px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.monitor.mobile-preview{margin-bottom:clamp(23px,4vw,46px)} .mobile-preview img{background:#03080a}
