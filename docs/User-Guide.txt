@@ -1,0 +1,482 @@
+CIRCUITPAD | COMPLETE USER GUIDE
+Android 0.5.16  /  Windows Receiver 0.5.4
+English edition | 12 December 2026
+
+==============================================================================
+01  START DRIVING
+QUICK START
+
+Set up the link first, verify that the game can see the controller, then turn on live game
+data.
+
+WHAT YOU NEED
+
+An Android phone (Android 8 or newer for this app), a Windows x64 gaming PC, and a USB
+data cable. This guide covers CircuitPad Android 0.5.16 and Windows Receiver 0.5.4. Phone
+Studio requires both updates. The original CircuitPad and Race Dash builds are separate.
+
+1. Install or update both apps using the matching bundle. Open the Windows receiver.
+2. On the unlocked phone, open CircuitPad and connect the USB data cable. On the PC,
+   select USB Connect if it does not link automatically.
+3. Wait for USB LINKED on Windows and LINKED / USB on the phone. For gameplay, confirm
+   XBOX OUTPUT READY (or DUALSHOCK OUTPUT READY if selected).
+4. In the Windows input monitor, turn left/right, hold and release gas and brake, and tap
+   both shift buttons. Check that all axes come back to zero.
+5. Open the game and choose its gamepad preset. For live speed, gear and RPM, separately
+   configure the game's UDP feed (see 09).
+
+READ THE THREE STATUS CHECKS SEPARATELY
+
+USB LINKED means the phone is talking to the PC. XBOX OUTPUT READY means Windows has a
+virtual controller for the game. GAME LIVE means the game is sending supported telemetry.
+One can work while another is waiting.
+
+FIND ANY TASK
+
+01  Start driving
+02  Install on Android and Windows
+03  Connect, switch or disconnect
+04  Steering, pedals and shifting
+05  Build and save your own layout
+06  Cockpits, cockpit badges and telemetry
+07  Use the PC dashboard
+08  Edit the phone from the PC
+09  Show live speed, gear and RPM
+10  Tune the game and fix drift
+11  Troubleshoot and verify
+
+==============================================================================
+02  INSTALL ON ANDROID AND WINDOWS
+INSTALL & UPDATE
+
+Use the matching CircuitPad builds. Updating in place preserves your saved phone layouts
+and app settings.
+
+ANDROID: INSTALL OR UPDATE THE APK
+
+1. Extract the release ZIP. Copy the Android APK to the phone and open it from your file
+   manager.
+2. If Android prompts for permission to install from that source, grant it only to the
+   trusted installer source for this install. You can turn that permission off again
+   afterward.
+3. Choose Update when prompted. Do not uninstall the existing CircuitPad app first. If an
+   update fails, check that the APK is for the same app and came from the matching signed
+   release.
+4. Launch CircuitPad. Open Settings > Layouts > My layouts to confirm your saved layouts
+   are still there.
+
+WINDOWS: INSTALL THE RECEIVER
+
+1. Close the previous CircuitPad receiver before updating. Run CircuitPad-Windows.msi from
+   the Windows folder and open CircuitPad from Start.
+2. Use only one CircuitPad receiver instance. If you use a portable package, keep the EXE
+   and its DLL together. Do not run a portable copy alongside the installed receiver.
+3. The MSI is unsigned. Rithikraj is a publisher label, not a verified signature. If
+   Windows blocks a file, verify its source and compare SHA256SUMS.txt with Get-FileHash
+   before proceeding. Do not turn off SmartScreen or antivirus.
+
+THE TWO WINDOWS PREREQUISITES DO DIFFERENT JOBS
+
+Google Android SDK Platform-Tools supplies adb.exe for USB. Install it from Android
+Developers. Use ADB setup in the receiver to select adb.exe if automatic detection misses
+it.
+
+A compatible installed ViGEmBus driver is needed for virtual Xbox 360 and DualShock 4
+output in this receiver. It is not installed by the CircuitPad bundle. If the driver is
+missing or blocked, inspect phone inputs in Input monitor only; the game will not see a
+virtual controller in that mode. Do not use unofficial driver bundles.
+
+==============================================================================
+03  CONNECT, SWITCH OR DISCONNECT
+CONNECTIONS
+
+Use USB for the simplest setup and for Phone Studio. Wi-Fi still supports gameplay and a
+working game feed.
+
+USB: NO PAIRING CODE
+
+1. On Android, enable Developer options by tapping Build number seven times in About phone
+   (on Samsung, look under Software information). Then enable USB debugging in Developer
+   options.
+2. Connect a data-capable cable directly to the PC. Unlock the phone and approve Allow USB
+   debugging? only for a PC you trust.
+3. Start the receiver, select USB Connect and open CircuitPad on the phone. Do not type a
+   pairing code. The Windows app may open the phone app by itself.
+
+If the phone charges but never links, try another data cable or USB port. Make sure the PC
+can see the Android debugging interface; a charging or tethering connection alone is not
+enough. If tethering is the PC's internet connection, switch the PC to Wi-Fi before
+turning tethering off. Recheck ADB setup.
+
+WI-FI: USE A PRIVATE NETWORK
+
+1. Put both devices on the same trusted private network. Select Wi-Fi on Windows; note the
+   PC's private IPv4 address and temporary 32-character code.
+2. On the phone select Connect. Enter the PC IP or leave it blank for discovery. Enter the
+   current code and tap Wi-Fi Connect.
+3. If discovery fails, enter the private IP manually. Do not forward router ports or share
+   the pairing code. Phone Studio does not work in Wi-Fi mode.
+
+BLUETOOTH HID (EXPERIMENTAL)
+
+On compatible Android 9+ phones, pair the PC in Android Bluetooth settings, then use
+Connect > Bluetooth HID (experimental) and choose the paired PC. Allow the app's Bluetooth
+permission if prompted. The PC sees a generic HID controller, not CircuitPad's USB virtual
+Xbox output. Game support varies; Phone Studio and the CircuitPad game feed are not
+carried over this mode.
+
+END A SESSION
+
+Use Connect > Disconnect on Android. On Windows, Stop releases the controller and
+neutralizes inputs. Exit layout editing and close phone dialogs before returning to the
+game.
+
+==============================================================================
+04  STEERING, PEDALS AND SHIFTING
+ANDROID CONTROLS
+
+Settings > Controls changes how you drive. Settings > Layouts selects the controller
+profile and edits the controls themselves.
+
+CHOOSE A CONTROLLER PROFILE
+
+Use Settings > Layouts > Controller profile. F1 Racing is the best first choice for F1.
+Xbox Pad is the starting point for standard gamepad games. Wheel prioritizes steering,
+Arcade Rally has rally-oriented controls, and Action / Platform suits non-racing games.
+Available controls can vary by profile and cockpit.
+
+TOUCH STEERING AND THE RIGHT STICK
+
+In a driving profile, use the left control to steer; release to return to centre. In Neon,
+Wheel with touch steering uses a turning yoke. Minimal touch steering uses a simpler
+control. Carbon-family styles have their own wheel and stick artwork. The right stick, if
+present, is a separately mapped axis for functions such as camera. Hidden removes the
+onscreen steering control; use gyro or another controller instead.
+
+GYRO STEERING
+
+1. Hold the phone in landscape at your comfortable straight-ahead angle. Turn on Gyro
+   steering and tap Center on the top bar.
+2. If the game steers the opposite way when tilting, change Invert gyro direction. Tune
+   left and right lock separately if one way is harder to reach.
+3. Start with 48 degrees each way, about 4.5% centre deadzone and 55% smoothing (the app's
+   restore defaults). Lower lock angles give more output for the same tilt. More deadzone
+   suppresses small centre movement; more smoothing can slow response. Change one slider
+   at a time.
+
+The gyro sliders affect tilt, not touch-wheel response. Restore steering defaults resets
+the tilt settings and recentres when a sensor sample is available.
+
+GAS AND BRAKE
+
+Combined lever: slide up for gas, centre for neutral, and down for brake. Let go to return
+to neutral. Lever center deadzone adjusts the neutral band. Separate Accelerator (RT) and
+Brake (LT) uses two independent pads. Use Restore pedal positions if you moved them out of
+reach; if there is not enough room, move or remove another control first.
+
+GEAR PADDLES
+
+The separate default paddles send X for downshift and A for upshift. Restore separate
+shift paddles (X / A) adds them back if there is space. Set the game to Manual and bind
+the buttons in the game. If your game uses LB / RB, rebind the game or remap the paddles
+in CircuitPad.
+
+==============================================================================
+05  BUILD AND SAVE YOUR OWN LAYOUT
+ANDROID LAYOUTS
+
+A cockpit is the visual style. A controller profile sets the base controls. My layouts
+stores your custom arrangements for that combination.
+
+MAKE A NEW LAYOUT WITHOUT OVERWRITING THE OLD ONE
+
+1. Choose the cockpit in Settings > Appearance and the controller profile in Settings >
+   Layouts.
+2. Go to My layouts > New layout from current to copy the visible arrangement, or New from
+   cockpit starter to begin with that style's factory geometry.
+3. Name and save it. Use My layouts to select one later. A named layout can be renamed,
+   duplicated or deleted. Delete only after confirming it is the right layout.
+
+MOVE, RESIZE, STYLE AND REMAP
+
+1. Open Settings > Layouts > Edit layout. Drag a control to move it. Select a control to
+   open the compact editor and resize with the handles or the Size controls.
+2. Shape changes the outline (rounded, rectangle, pill, angled paddle or hexagon). Size
+   changes width/height. Position gives finer placement and, where offered, angle
+   controls. Map opens remapping and label options; compatible buttons can change colour.
+3. Use + Add or Settings > Layouts > Add a control to insert a button or axis. Use the
+   control editor's remove action if a control is no longer needed. Leave room for fingers
+   and other controls.
+4. Use Snap control positions to the grid for alignment, or turn it off to place a control
+   more freely. Tap Done in the top bar before playing. Gameplay input is paused while
+   editing.
+
+RESET, EXPORT OR IMPORT
+
+Reset this layout restores factory geometry for the selected layout; duplicate or export
+it first if you want to keep the edit. Settings > Tools > Export layout saves a JSON
+backup of the current controller arrangement. Choose the target cockpit/profile and layout
+before Import layout. Import updates the active control arrangement, so make a copy first.
+JSON layout exports are not a backup of all cockpit, telemetry or app settings.
+
+DO NOT DISTURB
+
+Settings > Tools > Toggle Do Not Disturb can quiet notifications while you play. Grant
+Android's DND permission only if you want to use this feature. Toggle it again to restore
+your previous setting; the app also restores it when it leaves the foreground.
+
+==============================================================================
+06  COCKPITS, COCKPIT BADGES AND TELEMETRY
+ANDROID APPEARANCE
+
+Appearance changes the visual style. Telemetry settings decide whether you see the live
+readings and how they look.
+
+CHOOSE A COCKPIT
+
+Open Settings > Appearance > Cockpit style. Neon Race Dash keeps the original cyan yoke
+and fixed telemetry strip. Carbon Cockpit is the original carbon wheel. Apex GT has amber
+controls and broad paddles; Endurance has an ice-blue cockpit; Retro GP uses round
+controls; Night Sprint uses violet controls and tall paddles. The styles have their own
+starter layouts and wheel, stick and pedal designs.
+
+Switching styles recalls each style's own saved layout. Use Button colours to recolour a
+button without remapping it. On Carbon-family styles, Choose background image changes the
+backdrop, not the telemetry panel fill. Use Restore original cockpit background to undo
+the backdrop change.
+
+RESTORE AND LIGHT A COCKPIT BADGE
+
+1. Go to Settings > Appearance > Choose cockpit badge. Select one of the original cockpit
+   badges, or choose None to hide it. You can also choose Show selected badge when
+   available. Pick None to clear the selection.
+2. If a selected badge is missing, check Settings > Telemetry > Show / hide telemetry
+   elements > Team logo. In Neon, also turn on the live telemetry strip. In the
+   Carbon-family cockpits, a press of the mapped Y toggles the badge backlight. Press Y
+   again to turn it off.
+
+HIDE A LABEL OR HIDE THE WHOLE ELEMENT
+
+Settings > Telemetry > Show live speed, gear and RPM controls the main live display. Show
+/ hide telemetry elements lets you hide or show whole elements, such as RPM, gear, speed,
+rev lights, game status and the badge. Carbon-family panels also have separate brake and
+throttle meters. Show all restores the elements available for that style.
+
+Carbon-family: Show / hide metric labels hides the text only, so the value stays visible.
+Under Telemetry item name and colour, choose an item and type a new label or pick a colour
+/ enter #RRGGBB. A blank name field keeps the current label; Use default label removes the
+rename. Reset style resets that item's styling.
+
+MOVE OR RESIZE THE PANEL AND WIDGETS
+
+In a Carbon-family cockpit, enter Layouts > Edit layout. Drag a free part of the panel to
+move it; select it to find the resize handle. Select a telemetry widget to move or resize
+it individually, or tap it twice for styling. Neon positions are fixed; its visibility
+still changes. In the Carbon label dialog, Reset panel restores instrument geometry and
+visibility.
+
+==============================================================================
+07  USE THE PC DASHBOARD
+WINDOWS RECEIVER
+
+Run the receiver on the same Windows PC that runs the game for the simplest telemetry
+setup.
+
+WHAT THE WINDOWS CONTROLS DO
+
+- USB Connect: Links an authorized USB phone and retries setup. No pairing code.
+- Wi-Fi / Copy code: Shows a private IP and current code. Use the phone's Connect dialog.
+- ADB setup: Finds or selects Google's adb.exe for USB.
+- Stop: Ends the receiver session and neutralizes controller output.
+- Output selector: Xbox 360 / XInput is the recommended first choice for racing games.
+  DualShock 4 / Preview is optional and game-dependent. Click Stop before changing
+  outputs.
+- Input monitor only: Read phone inputs without creating a virtual gamepad. Stop, change
+  the checkbox, then reconnect.
+- Game Feed / Listen: Choose a supported game and the matching UDP port. Off disables the
+  game feed, not the controller.
+- Phone Studio: Read or change the active Android setup over USB. See the next page.
+
+VERIFY BEFORE STARTING A RACE
+
+Check the Windows input display: left and right steering, throttle and brake, and shift
+button activity. With Xbox output ready, Windows' game controller test (Win+R > joy.cpl)
+can confirm that the virtual controller is moving. In the game, use its own calibration
+screen as the last check.
+
+If the receiver shows phone input but the game does not react, first check for Monitor
+Only or a missing virtual output driver. Then verify the game sees the correct preset and
+that another controller profile is not writing to the same axes.
+
+==============================================================================
+08  EDIT THE PHONE FROM THE PC
+WINDOWS PHONE STUDIO
+
+Use Phone Studio while CircuitPad is open and unlocked on the phone. It writes only to the
+active phone layout and style.
+
+1. Confirm Android 0.5.16 and Windows 0.5.4. Finish phone layout editing and close any
+   settings dialogs.
+2. Connect by USB, wait for USB LINKED, open Phone Studio in the Windows receiver and
+   select Refresh phone if settings do not load.
+
+APPEARANCE, LAYOUT AND TELEMETRY
+
+- Appearance: Choose a cockpit, then Apply on phone. Switching styles recalls each style's
+  saved controls.
+- Layout: Select a control from the list. Drag it in the preview, or enter centre X/Y and
+  width/height percentages. Change its label, mapping, shape or colour, then Apply on
+  phone.
+- Telemetry: Use Apply telemetry switch for the master display. Select an element to
+  change visibility, or choose a supported Carbon-family widget for label, hex colour,
+  label visibility and its rectangle. Select Panel geometry to change the panel rectangle.
+  Apply on phone.
+
+Layout coordinates are percentages of the phone control area. Telemetry widget coordinates
+are percentages of their panel; panel coordinates are relative to the control area. Neon
+telemetry uses fixed positions. Create, duplicate or rename saved layouts on Android;
+Phone Studio edits the one currently active.
+
+Keep the phone foregrounded during the edit. If Phone Studio says settings changed, click
+Refresh phone and reapply. An overlap or out-of-bounds control move is rejected. To try
+changes safely, duplicate the layout on Android first.
+
+==============================================================================
+09  SHOW LIVE SPEED, GEAR AND RPM
+GAME TELEMETRY
+
+The game sends UDP data to Windows. The CircuitPad receiver forwards readings to the
+phone. Do not enter the phone's IP in the game.
+
+F1 25 / 2026 SEASON PACK
+
+1. In F1 25 open Game Options > Settings > Telemetry Settings (also called UDP Telemetry
+   Settings). Turn UDP Telemetry On and UDP Broadcast Off.
+2. Set IP to 127.0.0.1 when game and receiver are on the same PC. Set port 20778, rate 20
+   Hz and format 2025 for base F1 25. Use 2026 only if your game offers it and you are
+   using the Season Pack.
+3. On Windows pick F1 25 / 2026 Season, type the same port, and click Listen. Enter an
+   active driving session. Confirm GAME LIVE and moving readouts. If 20778 is busy, choose
+   another free port on both sides.
+
+FORZA MOTORSPORT (2023)
+
+Open Settings > Gameplay & HUD > UDP Race Telemetry. Enable Data Out, use 127.0.0.1,
+choose a free port such as 5300, and select Dash / Car Dash rather than Sled. Select Forza
+Motorsport and the same port in the receiver, then Listen. Drive to check the feed. See
+official Data Out docs in 11.
+
+FORZA HORIZON 6
+
+Open Settings > HUD and Gameplay. Turn Data Out on and use 127.0.0.1. Choose 5400 or
+another free port outside 5200-5300; the game uses that range for its outgoing socket.
+Choose Forza Horizon 6 and the same port in the receiver. Click Listen and start driving.
+The format is fixed.
+
+FORZA HORIZON 5 (EXPERIMENTAL)
+
+If your build exposes Data Out under HUD and Gameplay, turn it on and try the same-PC
+destination 127.0.0.1 with a matching free port (for example, 5300). On Windows select
+Forza Horizon 5 (experimental) and click Listen. If the feed never becomes live, your game
+build or packet format may not match this parser. Controller input can still work.
+
+OTHER RACING GAMES
+
+You can still use the pad if the game supports a compatible controller. Live speed, actual
+gear and RPM need a supported telemetry format. Menus, a paused session or unsupported
+packets can show WAITING FOR GAME. Game flags such as DRS, Aero or Overtake appear only
+where the feed and app view support them.
+
+F1 25 live telemetry was verified on an earlier CircuitPad build. Forza profiles are
+included but were not live-verified on this release.
+
+==============================================================================
+10  TUNE THE GAME AND FIX DRIFT
+CALIBRATION
+
+Calibrate CircuitPad and the Windows output before tuning the game. Tune one setting at a
+time in a practice session.
+
+THE THREE-LAYER CHECK
+
+1. Phone: hold neutral (tap Center for gyro). Turn fully left and right, then release.
+   Press gas only, then brake only; both should be zero when released.
+2. Windows: check the receiver input display and verify the virtual gamepad with joy.cpl
+   if needed. The game needs virtual output ready, not Monitor Only.
+3. Game: use the game's input test. Verify full left and right, zero at centre, gas and
+   brake each 0 to 100 to 0, and one shift per tap. If phone and Windows are correct but
+   the game isn't, check bindings before touching sensitivity.
+
+F1 25 STARTER SETTINGS
+
+Start from the Xbox Controller preset. In Game Options > Settings > Controls, Vibration &
+Force Feedback, open the active preset and use its calibration/input test. Keep only your
+intended controller preset active for the test.
+
+- Steering rate: 100%
+- Steering deadzone: 2
+- Steering linearity: 20
+- Steering saturation: 0
+
+These are the values used in an earlier successful F1 25 check, not a universal preset. If
+it still twitches on straights, confirm that centre really reads zero, then try a small
+deadzone increase or a gentler centre curve. Keep checking that you can still reach full
+left/right in tight corners.
+
+FORZA AND OTHER GAMES
+
+Start from their gamepad defaults. Map steering to Left Stick X, accelerator to RT and
+brake to LT; choose manual shifting and confirm the game uses the right buttons. In Forza,
+check the controller's Advanced Controls where available: keep the inner deadzone low
+enough to respond around centre without drifting, and confirm the outside settings still
+allow full input. Do not copy physical wheel force-feedback settings to this virtual
+gamepad.
+
+CAR DRIFTS AT 0% OR PEDALS STICK
+
+A duplicate in-game preset, old virtual wheel profile or a second input device can send
+its own values even when CircuitPad shows zero. Disable or unbind the duplicate mapping
+inside the game, not the Windows driver. If pedals only reach part travel, check the input
+meter, lever grip, in-game trigger calibration, and whether another mapping is holding
+brake.
+
+==============================================================================
+11  TROUBLESHOOT AND VERIFY
+SUPPORT & REFERENCES
+
+Identify which part failed: cable and pairing, virtual controller output, game feed, or
+the editor.
+
+- No USB device: Unlock the phone, reconnect a data cable, check USB debugging approval
+  and confirm ADB setup points to the correct adb.exe.
+- USB linked, game ignores input: Check output ready and Input monitor only; select the
+  correct gamepad preset and test in joy.cpl.
+- Car moves to one side: Compare phone, Windows and game values. Check gyro centre and
+  remove duplicate in-game steering bindings.
+- Shifts do not work: Use Manual, check X/A or your remapped inputs in Windows, and bind
+  them in the game.
+- Windows shows live data; phone does not: Confirm it is linked by USB/Wi-Fi, the live
+  display is on, and the relevant elements are shown.
+- No data on Windows either: Match game/profile/IP/port and packet format. Click Listen,
+  then actively drive. Pick a free port if necessary.
+- Phone Studio cannot read or save: USB only. Open the unlocked phone app, exit
+  editing/dialogs, click Refresh phone and try once more.
+- Layout or logo looks missing: Check the selected cockpit, profile and named layout.
+  Restore the badge via Choose cockpit badge and Team logo visibility.
+- Installer blocked: Verify trusted origin and checksum; do not disable Windows security.
+  Ask for a verified distribution if required.
+
+OFFICIAL REFERENCES
+
+Android SDK Platform-Tools:
+  https://developer.android.com/tools/releases/platform-tools
+Google: Android USB drivers:
+  https://developer.android.com/studio/run/win-usb
+EA: F1 25 and 2026 Season Pack telemetry specification:
+  https://forums.ea.com/blog/f1-games-game-info-hub-en/ea-sports%E2%84%A2-f1%C2%AE25-2026-season-pack-udp-specification/12187347
+Forza Support: Motorsport Data Out:
+  https://support.forza.net/hc/en-us/articles/21742934024211-Forza-Motorsport-Data-Out-Documentation
+Forza Support: Horizon 6 Data Out:
+  https://support.forza.net/hc/en-us/articles/51744149102611-Forza-Horizon-6-Data-Out-Documentation
+Microsoft: Protect your PC from unwanted software:
+  https://support.microsoft.com/en-us/windows/security/threat-malware-protection/protect-your-pc-from-unwanted-software

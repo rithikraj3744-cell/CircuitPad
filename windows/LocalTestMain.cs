@@ -1,0 +1,1 @@
+namespace CircuitPad { internal static class LocalTestMain { static int Main(string[] a) { return a.Length>0 && a[0]=="--xinput" ? LocalHardwareTest.Run() : Receiver.OutputRecoveryTest(); } } }

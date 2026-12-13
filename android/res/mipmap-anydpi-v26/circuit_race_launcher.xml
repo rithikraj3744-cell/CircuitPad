@@ -1,0 +1,5 @@
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+<background android:drawable="@color/circuit_race_tile" />
+<foreground android:drawable="@drawable/circuit_race_mark" />
+
+</adaptive-icon>

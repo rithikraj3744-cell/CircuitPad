@@ -1,0 +1,17 @@
+**/out/
+**/dist/
+**/.vercel/
+site/downloads/
+guide-build/
+*.apk
+*.idsig
+*.msi
+*.log
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+.env
+.env.*
